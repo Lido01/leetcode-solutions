@@ -1,14 +1,5 @@
-class Solution(object):
-    def sortPeople(self, names, heights):
-        """
-        :type names: List[str]
-        :type heights: List[int]
-        :rtype: List[str]
-        """
-        n = len(names)
-        for p in range(n):
-            for i in range(n - 1 - p):
-                if heights[i] < heights[i + 1]:
-                    heights[i], heights[i + 1] = heights[i + 1], heights[i]
-                    names[i], names[i + 1] = names[i + 1], names[i]
-        return names
+class Solution:
+    def sortPeople(self, names: list[str], heights: list[int]) -> list[str]:
+        paired = sorted(zip(heights, names), reverse=True)
+
+        return [name for height, name in paired]
